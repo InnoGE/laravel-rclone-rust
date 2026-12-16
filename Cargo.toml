@@ -1,0 +1,38 @@
+[package]
+name = "innoge-laravel-rclone"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+authors = ["Daniel Seuffer"]
+description = "Sync, copy and move files between Laravel Rust disks with rclone"
+license = "MIT"
+repository = "https://github.com/InnoGE/laravel-rclone-rust"
+documentation = "https://docs.rs/innoge-laravel-rclone"
+readme = "README.md"
+keywords = ["laravel", "rclone", "sync", "storage", "backup"]
+categories = ["filesystem"]
+include = ["/src/", "/tests/", "/README.md", "/LICENSE.md", "/CHANGELOG.md", "/CONTRIBUTING.md", "/SECURITY.md", "/Cargo.lock"]
+
+[lib]
+name = "innoge_rclone"
+
+[dependencies]
+laravel = { package = "laravel-rust", version = "0.3", default-features = false }
+regex = "1"
+thiserror = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = "thin"
+strip = true
